@@ -1,5 +1,6 @@
 #pragma once
 #include "unified_collar_solver.h"
+#include <malemod/surface/crown_sweep.hpp>
 // One evaluator for gameplay and WStart. Scene adapters own buffers and bone
 // palettes; morphology, simulation output, collar and normal construction do not.
 static void EvaluateAnatomy(unsigned char* fullBuffer,UINT graftFirstVertex){
@@ -92,6 +93,7 @@ static void EvaluateAnatomy(unsigned char* fullBuffer,UINT graftFirstVertex){
   UpdateMenuRetargetBodyWeld(fullBuffer);
   UpdateNeckRender();
   UnifiedCollar::Apply(fullBuffer);
+  malemod::surface::crown_sweep::Apply(nrPositions,nrPacked,nrIndices,ModeValue(0.f,.5f,1.f),RotateFromTo,PackSigned);
   UpdateJockstrapSource(fullBuffer);
   if(tipCount){V3 tip=tipSum/(float)tipCount;float newLength=max(8.f,min(60.f,Length(tip-ShaftRoot())));constraintRestLength=(constraintRestLength*.1656f+newLength*.08f)/.2456f;}
 }

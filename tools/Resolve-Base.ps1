@@ -8,7 +8,9 @@ $baseCheckout=$env:MALEMOD_BASE_PATH
 if(-not $baseCheckout){
  $managed=Join-Path $repo 'dependencies/MaleModBase'
  $existing=Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'ChatGPT/MaleMod'
- if(Test-Path -LiteralPath (Join-Path $managed '.git')){$baseCheckout=$managed}
+ $assetBase=Join-Path (Split-Path $repo -Parent) 'Work/dependencies/base-crown-sweep'
+ if((Test-Path -LiteralPath (Join-Path $assetBase '.git')) -and ((& git -C $assetBase rev-parse HEAD) -eq $lock.commit)){$baseCheckout=$assetBase}
+ elseif(Test-Path -LiteralPath (Join-Path $managed '.git')){$baseCheckout=$managed}
  elseif(Test-Path -LiteralPath (Join-Path $existing '.git')){$baseCheckout=$existing}
  else {
   if(Test-Path -LiteralPath $managed){throw 'Managed Base path exists without a Git checkout; refusing to overwrite it'}
