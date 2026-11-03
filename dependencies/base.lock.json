@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/gkoogz/MaleModBase.git",
-  "commit": "7a6679596ccec866c109e8aaa3715fb77c7138b6",
+  "commit": "015030738fed5fefdb6e3cfd7190698b7cbe60ce",
   "modules": [
     "surface/pelvic_frame",
     "surface/root_contact",
@@ -19,7 +19,8 @@
     "garments/garment_shell",
     "garments/pouch_cage",
     "garments/pouch_budget",
-    "surface/crown_sweep"
+    "surface/crown_sweep",
+    "physics/resting_contact"
   ],
   "legacySnapshot": "reference-only-immutable",
   "developmentCheckpoint": true

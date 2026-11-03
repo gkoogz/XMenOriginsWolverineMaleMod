@@ -334,9 +334,10 @@ static void PDBodyCapsule(PDConstraint& c,int s,V3 a,V3 b,V3 oldA,V3 oldB,float 
 static bool AnteriorEnvelopeEnabled();
 static bool PDAnteriorOwnsContact(V3,V3,float);
 static void PDRodBody(PDConstraint& c,int s,int j,float dt){
- // The measured radius is a mean barrel radius, not the ventral/raphe extent.
- // Cover the authored bulge (up to 1.35x in posed captures) with modest slack.
+ // Preserve firm-state padding, but let relaxed skin reach the pouch.
+ // The final surface pass still resolves local ventral/raphe contact.
  float radius=logicalShaftBodyRadius*(1.20f+.20f*min(1.f,float(j)/4.f));
+ if(shaftMode>1.f)radius=::malemod::physics::RestingContactRadius(logicalShaftBodyRadius,1.20f+.20f*min(1.f,float(j)/4.f),shaftMode);
  if(!PDCapsuleMayContact(c,s,pdPosition[j],pdPosition[j+1],radius))return;
  int id=pdBody0+s;float t;V3 q{},arm{},n=PDContactNormal(c,s,pdPosition[j],pdPosition[j+1],arm,q,t);
  if(PDAnteriorOwnsContact(q,n,radius)){c.normal=0;c.tangent={};c.anchorReady=false;return;}

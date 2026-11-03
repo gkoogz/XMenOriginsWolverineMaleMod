@@ -16,6 +16,7 @@
 #include <cmath>
 #include <malemod/controls/presentation.hpp>
 #include <malemod/garments/pouch_budget.hpp>
+#include <malemod/physics/resting_contact.hpp>
 #include <malemod/surface/garment_support.hpp>
 #include <malemod/surface/garment_impulse.hpp>
 #include "performance_metrics.h"
