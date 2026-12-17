@@ -1,21 +1,44 @@
-# Wolverine Anatomy Tool 2.0 Beta 2
+# Big Dick Edition 1.0
 
-This is the complete beta installation package: installer, game patches, textures, public default audio, runtime and installer validation tools. Development source/authoring tools are available through GitHub and the separate optional Source ZIP. The final anatomy render/fluid collision skin uses 35,000 triangles, with remapped deformation/collision references and reinforced existing support/contact parameters.
+**X-Men Origins: Wolverine – Uncaged Edition for Windows PC**
 
-Close Wolverine, extract the entire -Install.7z archive with 7-Zip and run Install.cmd or Upgrade-Beta-2.0.cmd. The default location is C:\Games\X-Men Origins Wolverine. For another location, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -GamePath "D:\Your Game Folder"`. Supported stock or exact approved Natural/WGame/WStart assets are accepted; unrelated package modifications are rejected before installation writes. No prior mod release is required.
+Adults only. Includes full male nudity and explicit animations.
 
-Rollback-Beta-2.0.cmd or Uninstall.cmd restores pre-install files from WGame/ModBackups/WolverineAnatomyTool-v2.0.0-beta.2. Pass the same GamePath for a custom installation. Backups are never overwritten. Existing shape/fluid settings, camera poses and local TeachingAudio remain. Published default idle clips may be replaced with backups; private recordings are not bundled. Camera defaults/migrated poses remain after rollback.
+[Download the Windows installer ZIP](https://github.com/gkoogz/XMenOriginsWolverineMaleMod/releases/download/bde-v1.0/Big-Dick-Edition-1.0.zip) · [Release notes and checksums](https://github.com/gkoogz/XMenOriginsWolverineMaleMod/releases/tag/bde-v1.0)
 
-F6 opens controls. J starts/cancels the teaching sequence. See releases/2.0.0-beta.2.md for changes, validation and known live-visual limitations. Offline CPU timings are not game FPS guarantees.
+Adjust Logan's anatomy, physics, animations and clothing in real time. Choose a tank top or bare chest independently of jeans, open jeans, a jockstrap or no bottoms. Turn on idle chatter for additional voice lines.
 
-The install archive retains the original full-resolution DDS skin textures and their precomputed mipmaps, menu PNG blend textures, shared normal/specular maps, game deltas, DLL and public audio. Redundant natural/erect PNG fallback copies and developer-only source/fixtures are omitted from the install download. Texture pixels, DDS mipmaps, loading path, runtime DLL, mesh and physics are unchanged. Existing fallback PNGs in older installations are left alone. The optional Source ZIP is not needed to install or play.
+## Install
 
-Build with build.cmd using x86 MSVC and the June 2010 DirectX SDK. tools/Test-ReleaseBeta20.ps1 validates clean installation, prior-version upgrade, settings preservation and exact rollback against supplied local game-package fixtures. manifest.json identifies every runtime payload by SHA-256. Package verification and size accounting are in docs/RELEASE-2.0-BETA-PACKAGING.md.
+1. Close the game. Extract the entire **Big-Dick-Edition-1.0.zip** to a separate folder.
+2. Run **Install.exe**. Select the folder containing **Binaries** and **WGame**. Browse lets you select **Binaries/Wolverine.exe** directly.
+3. Click **Install**, then launch normally. Press **F6** when Logan is visible.
 
-This is an illustrative speculative-biology tool without clinical calibration. No full game packages, private study audio, personal settings, backups or raw session logs are included.
-## Development room
+Keep the extracted folder. Setup uses your game files to complete the runtime. Copying the Data folder directly will leave the clothing textures incomplete.
 
-Use [the grey sandbox recipe](dev/sandbox/README.md) for native development.
-It is tracked source/deltas, excluded from uploaded releases. Main also contains
-unfinished walking-cloth research; the approved Beta2 runtime remains the
-separately pinned16aff/Base99ff implementation.
+| Key | Action |
+| --- | --- |
+| F6 | Open or close the menu |
+| Up / Down | Select a setting |
+| Left / Right | Change the value or cycle options |
+| Shift + Left / Right | Adjust a slider by five |
+| F8 | Reset defaults with the menu open |
+| J | Start or stop the ejaculation animation |
+
+Settings save automatically. At the main menu, **View switch** cycles saved camera angles and **Idle video** controls the attract movie.
+
+## Uninstall
+
+Close Wolverine and run **Uninstall.exe** from the extracted folder. Select the same game folder. Keep **WGame/ModBackups/Big Dick Edition** intact. Setup restores the previous files, including an earlier supported beta if you upgraded. It preserves your personal presets and saved games.
+
+## Compatibility
+
+Use a writable, supported Windows PC installation with the original Startup_int.xxx and coalesced.tfc. Setup checks the game packages and refuses conflicting d3d9.dll mods. A modified loading movie is left alone. If d3dx9_43.dll is missing, install [Microsoft's June 2010 DirectX runtime](https://www.microsoft.com/en-us/download/details.aspx?id=8109). Setup requires .NET Framework 4.5 or newer and runs offline. The executables are unsigned.
+
+Extreme settings can clip. The release was checked with clean-install, upgrade and rollback fixtures. Full campaign, animation and level-of-detail coverage remains unverified.
+
+## Development
+
+The [current installer source and manifest](tools/bde) accompany the pinned November production runtime. The optional developer archive contains the matching shared headers. The root Install.ps1, CMD launchers, manifest.json and older release tools document the previous 2.0 beta package. For Big Dick Edition, use the Windows ZIP above.
+
+For runtime builds, see [the build notes](tools/bde/README.md). The game executable, complete game packages, private recordings, personal configurations and development room are excluded from the installer.

@@ -1,3 +1,101 @@
+## December 17, 2026 — Big Dick Edition 1.0
+
+The player release is tagged bde-v1.0. Its manifest and setup sources are in
+tools/bde. Root installer scripts and manifest.json remain legacy beta inputs.
+The game runtime source is a1322caf28a3f3f398fd5309a0a34369a9d1beb2.
+Shared Base 015030738fed5fefdb6e3cfd7190698b7cbe60ce is on release/wolverine-bde-1.0.
+The selected production d3d9.dll in Binaries matches the November 3 receipt
+and production build. The installed runtime SHA-256 is
+88d1db4c5cd04910ba1c7c515570c33ca135604537872e8b917513f101e66953.
+No live installation or replacement was performed. Installer backups live in
+WGame/ModBackups/Big Dick Edition under the selected game root.
+The archive SHA-256 is ad6a7f522bd01cac90347770c72030d10d025bc507edd0a121a4e264fdca6f96.
+
+The matching runtime sources recompiled successfully. The fresh DLL differed
+from the original production DLL. Setup reconstructs the original during
+installation using clothing maps from the local game. All three cooked game
+packages, the menu overlay assets, the stamped loading movie, skin maps,
+22 public idle clips and runtime matched the verified release targets.
+Public defaults replace personal data in the distribution. No TeachingAudio
+recordings, game executables, full cooked packages or private captures ship.
+
+Offline tests passed for resting contact, root transition, 1,024 collar cases,
+2,000 motion states, 400 force-only states, 51 numerical pose cases and settling.
+Installed and uninstalled the extracted archive on clean and beta 2 fixtures.
+Original bytes and read-only settings restored. Duplicate installs, third-party
+proxies, incompatible game files, changed outputs and bad backups were rejected.
+Reinstall passed. No new native or visual run. Full attachment, animation, LOD
+and campaign coverage remains incomplete. Prior observations and limitations
+are recorded below.
+
+## November 3, 2026 — resting contact installed
+
+The approved Studio flaccid contact correction is installed in the normal game.
+Only the contact envelope changes: at shaft state 2 it uses the measured barrel
+radius instead of the former 1.2–1.4 padding. The original expressions remain
+on states 0 and 1 to preserve their floating-point behavior. Root placement,
+compliance, glans sculpt, UVs and user tuning are unchanged.
+
+Production DLL SHA-256: `88d1db4c5cd04910ba1c7c515570c33ca135604537872e8b917513f101e66953`.
+The isolated source ref is `a1322caf28a3f3f398fd5309a0a34369a9d1beb2`; shared Base
+pin is `015030738fed5fefdb6e3cfd7190698b7cbe60ce`. These are local refs, not a
+published release. The production DLL has no private factory/input hooks.
+
+Evidence and guarded rollback are under `D:/MaleMod/Work/base/resting-contact`.
+The 21-case offline comparison is finite; all 14 firm/intermediate cases are
+byte-identical to the approved crown build. The matching isolated native build
+rendered 21 angle captures and the 20-case control/garment matrix, then the
+opening airborne campaign. Exact children closed and audio was restored.
+The campaign wrapper had a close-time race after capture: its original DLL was
+restored separately. Its disposable test preset remains; byte-exact restoration
+of that test-only INI is not claimed. Retail settings were not used by the test.
+
+`rollback-wolverine/install.json` records the installed hash and the preserved
+WolverineLive, camera-preset and TeachingFluid hashes. `Restore-Wolverine.ps1`
+restores only the previous DLL with identity checks. Exhaustive campaign
+animations/resources/LODs and fine surface inspection in muted room lighting
+are not claimed. The existing combined-maximum crown pinch is outside this fix.
+
+## November 2, 2026 — crown sweep installed
+
+The normal Wolverine installation uses the approved model. The production
+runtime at `C:/Games/X-Men Origins Wolverine/Binaries/d3d9.dll` has SHA-256
+`4c93d4904cfb1992d6e1d8c61be9220568f656ea694cdd5794a4e7dc1fb13247`.
+The source snapshot is `8164fbf1bc52cea804fd3679c9ab833205e2f398` and the
+Base asset pin is `7a6679596ccec866c109e8aaa3715fb77c7138b6`. The production
+build and isolated native test build use the same geometry. Only the production
+DLL was deployed. Fifteen offline control cases passed. The isolated game
+rendered 21 grey-room views and entered the opening campaign with the authored
+surface. The native test DLL includes the sealed capture hooks.
+
+The original runtime and its SHA-256, destination, protected settings and
+capture receipts are under `D:/MaleMod/Work/base/crown-sweep/rollback-wolverine`.
+The previous retail SHA-256 is
+`25ca1204061a0a7c0bcdc7943031d8ac8263a1d12c9b4c588efb64d3339ba3fa`.
+
+## October 24 - loading-screen edition stamp installed
+
+User requested the existing BIG DICK EDITION menu stamp on the full-screen
+loading screen, in a similar position relative to the title logo. Added a
+source-only FFmpeg/RAD Bink1 recipe plus guarded asset install/restore and an
+x86 verifier under tools/branding. Installed only
+C:/Games/X-Men Origins Wolverine/WGame/Movies/loading_screen_final.bik.
+Movie SHA256:115f056a7979dc86ceda22fff0f30cf72402647e053ce522b1592a6a863b4f3d.
+Placement458,392/438x146/-4degrees on1280x720. The original loop's30frames,
+30fps/1second and no-audio layout remain. Original and rollback receipt:
+D:/MaleMod/Work/wolverine/loading-branding/rollback/install.json.
+Rollback ValidateOnly passed. The staged and installed file decoded through
+the original game binkw32.dll; all30frames processed and first frame reviewed.
+FFmpeg full decode also passed. In-game loading playback remains unobserved.
+
+Installed d3d9.dll remains25ca1204061a0a7c0bcdc7943031d8ac8263a1d12c9b4c588efb64d3339ba3fa;
+both menu PNGs retain their documented hashes. No anatomy, garment, Base,
+settings, saves, audio or locale variants changed. Full attachment gate was
+not rerun or claimed for this video-only edit. No runtime rebuild, game launch,
+release, commit or push. Source branch codex/storage-consolidation-20261020
+matches its upstream before these working edits and is4commits ahead of origin/main.
+See docs/MENU-BRANDING.md for exact assets, recipe and limitations.
+
 ## October 20 - storage consolidation
 
 Canonical repositories now live under D:/MaleMod; all generated/private working data belongs in D:/MaleMod/Work. Read docs/STORAGE-LAYOUT.md before generating output. Current source is backed up on GitHub branch codex/storage-consolidation-20261020. Historical backup images, preview games and diagnostic banks were explicitly retired by the user; old evidence paths below are historical, not retained files. No new runtime was installed by this storage operation.
@@ -1828,4 +1926,3 @@ resolution and validated previous-chart reuse before proxy-render optimizations.
 Runtime, settings and rollback were not changed by this source/profiling audit.
 The local recipe extensions and diagnostics are pending Git publication; do not
 claim a fresh remote clone contains them until committed/pushed.
-
