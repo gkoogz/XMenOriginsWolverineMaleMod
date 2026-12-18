@@ -30,22 +30,22 @@ public class Receipt {
     public string Documents {get;set;}
     public List<Entry> Files {get;set;}
 }
-class Setup {
+public class Setup {
     public const string Back=@"WGame\ModBackups\Big Dick Edition";
     public const string Doc=@"Wolverine\WGame\Config\WCheckpoints.ini";
     const string Ini="WGame/Config/DefaultCheckpoints.ini", Menu="Binaries/MenuBranding/title-and-blood.png";
     const string Proxy="Binaries/d3d9.dll";
     const string B2="4f4900a5e70ce9bb127b46c3d7fe57ef74ffeace8a5ae704d3da1eff6e2ba9a3";
     const string B1="fed0695979d6da9d0c7b21466ff9e1f36009e496687e89a552aa443737c1b71d";
-    string game,docs,backup,current,temp,dir;
+    string game,docs,backup,current,temp,dir,package;
     Manifest m;
     JavaScriptSerializer json=new JavaScriptSerializer();
     Dictionary<string,string> paths=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
     Action<string> progress;
     public List<string> notes=new List<string>();
     public static string Hex(byte[] b){return BitConverter.ToString(b).Replace("-","").ToLowerInvariant();}
-    public static string Sha(byte[] b,int start=0,int count=-1){using(var h=SHA256.Create())return Hex(h.ComputeHash(b,start,count<0?b.Length:count));}
-    public static string Sha(string path){using(var h=SHA256.Create())using(var f=File.OpenRead(path))return Hex(h.ComputeHash(f));}
+    public static string Sha(byte[] b,int start=0,int count=-1){using(var h=new SHA256Cng())return Hex(h.ComputeHash(b,start,count<0?b.Length:count));}
+    public static string Sha(string path){using(var h=new SHA256Cng())using(var f=File.OpenRead(path))return Hex(h.ComputeHash(f));}
     static string Hash(string path){return File.Exists(path)?Sha(path):"";}
     static void Require(bool ok,string message){if(!ok)throw new InvalidDataException(message);}
     static string Join(string a,string b){return Path.GetFullPath(Path.Combine(a,b));}
@@ -66,7 +66,8 @@ class Setup {
             path=Path.GetDirectoryName(path);
         }
     }
-    public Setup(string folder,string userDocs,Action<string> report) {
+    public Setup(string root,string folder,string userDocs,Action<string> report) {
+        package=Path.GetFullPath(root);
         progress=report;game=Normalize(folder);docs=String.IsNullOrEmpty(userDocs)?"":Path.GetFullPath(userDocs).TrimEnd('\\');
         Require(game.Length>2 && File.Exists(Join(game,@"Binaries\Wolverine.exe")) && Directory.Exists(Join(game,"WGame/CookedPC")),
             "Select the Wolverine folder containing Binaries and WGame.");
@@ -83,15 +84,17 @@ class Setup {
         }
         backup=Join(game,Back);current=Join(backup,"active.json");
         CheckPath(current,game);
-        using(var reader=new StreamReader(typeof(Setup).Assembly.GetManifestResourceStream("manifest.json")))
-            m=json.Deserialize<Manifest>(reader.ReadToEnd());
+        string manifest=Join(package,"manifest.json");
+        var contents=File.ReadAllBytes(manifest);
+        Require(Sha(contents)=="a791765b2d6ac62e5d328c72cd45a59b916ff98a7d5112c2e838520e1d2a86dc","Manifest checksum failed. Extract the archive again.");
+        m=json.Deserialize<Manifest>(Encoding.UTF8.GetString(contents));
         foreach(var spec in m.patches)paths[spec[1]]=Join(game,spec[1]);
         foreach(string name in m.files.Keys)if(!name.EndsWith(".wbx"))paths[Target(name)]=Join(game,Target(name));
         paths[Menu]=Join(game,Menu);paths[Ini]=Join(game,Ini);
         if(docs.Length>2)paths["Documents"]=Join(docs,Doc);
         foreach(var x in paths)CheckPath(x.Value,x.Key=="Documents"?docs:game);
     }
-    string Payload(string name){return Join(AppDomain.CurrentDomain.BaseDirectory,"Data/"+name);}
+    string Payload(string name){return Join(package,"Data/"+name);}
     string Backup(Entry e){return Join(dir,Sha(Encoding.UTF8.GetBytes(e.Key))+".bak");}
     string Stage(){return Join(temp,Guid.NewGuid().ToString("N"));}
     void Add(List<Entry> list,string key,string input,bool preference=false) {
@@ -102,13 +105,13 @@ class Setup {
             Attr=before==""?0:(int)File.GetAttributes(path),Utc=before==""?0:File.GetLastWriteTimeUtc(path).Ticks});
     }
     List<Entry> Plan(){
-        Require(!File.Exists(current),"This installation already has a backup. Run Uninstall.exe before reinstalling.");
+        Require(!File.Exists(current),"This installation already has a backup. Run Uninstall.ps1 before reinstalling.");
         string proxy=Hash(paths[Proxy]);
         Require(proxy=="" || proxy==m.installedRuntime || proxy==B2 || proxy==B1,
             "Another d3d9.dll is installed. Move it out of Binaries or uninstall its mod first. Your files have not been changed.");
         progress("Verifying the download and game version...");
         foreach(var pair in m.files)
-            Require(Hash(Payload(pair.Key))==pair.Value,"Missing or damaged Data\\"+pair.Key+". Extract the entire ZIP again.");
+            Require(Hash(Payload(pair.Key))==pair.Value,"Missing or damaged Data\\"+pair.Key+". Extract the entire archive again.");
         var list=new List<Entry>();
         string start=null;
         foreach(var spec in m.patches) {
@@ -202,7 +205,7 @@ class Setup {
                 Require(taken,"Another copy of Setup is already open.");
                 if(remove) {
                     progress("Checking your backups and restoring files...");
-                    Require(File.Exists(current),"No active Big Dick Edition 1.0 backup in that game folder.");
+                    Require(File.Exists(current),"No active Big Dick Logan or Big Dick Edition backup in that game folder.");
                     Restore(json.Deserialize<Receipt>(File.ReadAllText(current)),false);return;
                 }
                 temp=Path.Combine(Path.GetTempPath(),"BDE-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(temp);

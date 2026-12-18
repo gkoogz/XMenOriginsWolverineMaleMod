@@ -1,6 +1,6 @@
 {
-  "name": "Big Dick Edition",
-  "version": "1.0",
+  "name": "Big Dick Logan",
+  "version": "1.0.1",
   "game": "X-Men Origins: Wolverine - Uncaged Edition (Windows PC)",
   "source": "a1322caf28a3f3f398fd5309a0a34369a9d1beb2",
   "base": "015030738fed5fefdb6e3cfd7190698b7cbe60ce",
@@ -110,18 +110,18 @@
   "files": {
     "d3d9.dll": "9ee8ddea7496b80af7d1854aaeecf3e97231da293913aebba2a48a9d37456d40",
     "edition-stamp.png": "bed0c75dbfcbb41ca4e6c7dbfc52538adfecb7e59b6f177520f9c676f1a149af",
-    "Loading.wbx": "075d439275347ff69fd3659f6e7f67c2620fe78891fe67a88447fa8ca7281074",
-    "Menu.wbx": "345cdb7d27879b09135644b6644a020bb60afab44a2c0deae2cbc3c5904a817a",
+    "Loading.wbx": "e4e2ab53dcc572f968dee8e1dbdc778e43d49bd8755b394831873230129c5235",
+    "Menu.wbx": "fb95ff5f516c174fd22d6622d2d8258eec9fe1e9d578769c4dbd6f998fc5e0dc",
     "MenuTank-skin-blend33.png": "a649c9abe8a25590b242c5953fbf4abd8e19d1acc1a5bee38eb9773375d25a82",
     "MenuTank-skin-blend67.png": "39d4443766f8d6ede383250d112eb958babdf6e4cab620720943d8d2b5b103b6",
-    "Natural.wbx": "2cbc03a1d4ae7d7ff6f2592399f9089bb4439bcbdafa64c42157edcaf0098384",
+    "Natural.wbx": "eed28c2cb0175abbc38aa39727a4c7cfb64bb1f3674c5df9823d5cdccd2b8650",
     "R14-skin-erect.dds": "df565b3b277ae873703ab06955c653d8e6b36c287c75eaaa132012bc6d25b452",
     "R14-skin-natural.dds": "70ab81655d2e264c30f955b1a3772ca005841cbcc5fb00ea4040c2bbce71449f",
     "SharedBody-normal.dds": "a466fcc95100522ba5059fd1e44bef8e257b269edce8c44d9660ffc13df4f665",
     "SharedBody-specular.dds": "51f2625a6bc680433d1fbd21a66b29476fbf7209636df0618c53e1eaaf25780c",
     "TankCameraPresets.txt": "dc456d725d9914d4fdf4a1e2a7233f37d9dbdd22762bca7f78e352c29f8be7b5",
     "TeachingFluid.ini": "67b78f79785c8c55259f3ba14f6fa2e9a6bf0980d5aab939b133256670e13b63",
-    "WGame.wbx": "2ec117a374e673471739eb5e29ccdcb864c8512da66a21c481b008821001b129",
+    "WGame.wbx": "1cd929abda2b2030cdccee3b312f388a098fcb5d93f2d79fed9c0385001529b1",
     "WolverineIdle/custom-01.wav": "c5821d8842e4f084eda41eb6fa1823066978301f7a88b346976adadba0770ac4",
     "WolverineIdle/custom-02.wav": "a7c52a8ce80835b2cc82bb54ed052ecb86e63cc6d191994aa3ec63849fae6b6c",
     "WolverineIdle/custom-03.wav": "b75a782364aa6939a8cb025e9e5538db293070b291bf23359170f8c9119c74d1",
@@ -144,6 +144,6 @@
     "WolverineIdle/standard-01.wav": "8a81ce1fa7de29a412fa023f13ade68d383acf5291b940c643ea83970af9e648",
     "WolverineIdle/standard-02.wav": "b8fd18f235be29da5da3588502334edf8999b5f1cb0ec7e0ea5b7a002d31abdd",
     "WolverineIdle/standard-03.wav": "ed63b254098354ac29a6087226891ddac6cab812027e1721eb4ac14459fa3b58",
-    "WStart.wbx": "2d2a332a85ebae6ef179bd134f0811ec7cebd0f148a615937c2ec61d1885e216"
+    "WStart.wbx": "b48a8347a2ed9291a1aca7184d42a7577b6f71b4b8d566bd6ef44f966791260d"
   }
 }

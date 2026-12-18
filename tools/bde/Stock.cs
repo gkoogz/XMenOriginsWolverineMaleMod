@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 
-// Only reads blocks with a matching SHA-256 in the embedded release manifest.
+// Only uses blocks with a matching SHA-256 in the verified release manifest.
 static class Stock {
     static int Int(byte[] b,int i) { return BitConverter.ToInt32(b,i); }
     static int Extended(byte[] b,ref int p,int mask) {

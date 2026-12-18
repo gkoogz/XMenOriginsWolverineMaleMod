@@ -20,12 +20,19 @@ def digest(p):
   return h.hexdigest()
 def put(p,x):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(x)
-def check(name,good=True,folder=None):
- result=subprocess.run([str(package/(name+'.exe')),'--game',str(folder or target),'--documents',str(docs)],capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW,timeout=120)
+def check(name,good=True,folder=None,source=package,reason=None):
+ # Match an Explorer launch. Do not inherit a PowerShell 7 host's incompatible modules.
+ env={k:v for k,v in os.environ.items() if k.upper()!='PSMODULEPATH'}
+ result=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-ExecutionPolicy','RemoteSigned',
+                        '-File',str(source/(name+'.ps1')),'-GamePath',str(folder or target),'-Documents',str(docs)],
+                       env=env,capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW,timeout=120)
  if result.returncode!=(0 if good else 1):
   print(result.stdout.decode(errors='replace'),result.stderr.decode(errors='replace'),result.returncode)
   raise RuntimeError(name)
- if not good:print('Guard:',result.stderr.decode(errors='replace').split('\n')[0][:190])
+ if not good:
+  message=result.stderr.decode(errors='replace').split('\n')[0][:190]
+  print('Guard:',message)
+  if reason: assert reason in message, message
 def snap():
  return {p.relative_to(root).as_posix():(digest(p),p.stat().st_mode) for p in root.rglob('*') if p.is_file() and p!=cache and backup not in p.parents}
 def same(old):
@@ -64,6 +71,18 @@ check('Uninstall');same(before)
 print('PASS clean install, duplicate prevention, read-only and exact rollback')
 if '--quick' not in sys.argv:
  check('Uninstall',False)
+ # Mutations happen only in our own disposable duplicate, never in the supplied download.
+ damaged=root/'extracted [copy]'
+ shutil.copytree(package,damaged)
+ for name,reason in [('manifest.json','Checksum error'),('Setup/Patch.cs','Checksum error'),('Data/WGame.wbx','Missing or damaged')]:
+  item=damaged/name
+  saved=item.read_bytes()
+  put(item,saved+b'corrupt')
+  prior=snap()
+  check('Install',False,source=damaged,reason=reason)
+  same(prior)
+  put(item,saved)
+ print('PASS corrupt manifest, source and data blocked before installation')
  put(b/'d3d9.dll',b'other mod');prior=snap();check('Install',False);same(prior);(b/'d3d9.dll').unlink()
  cp=cook/'WGame.xxx';cp.chmod(stat.S_IWRITE);put(cp,b'conflict');prior=snap();check('Install',False);same(prior)
  for name,key,_,after in m['patches'][:3]:

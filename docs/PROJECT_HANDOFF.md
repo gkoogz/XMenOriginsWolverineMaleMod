@@ -1,3 +1,34 @@
+## December 17, 2026 — Big Dick Logan 1.0.1
+
+Packaging release bde-v1.0.1 supersedes bde-v1.0. The public title changed
+to Big Dick Logan. The old backup path WGame/ModBackups/Big Dick Edition
+and 1.0 receipt format remain compatible. Windows PowerShell 5.1 loads
+verified C# source with Add-Type. Install.ps1 and Uninstall.ps1 replace
+the two EXEs. The player archive includes only the required compiled
+game plugin, visible as Data/d3d9.dll. Setup fills the eight omitted
+texture buffers from the local game and verifies the complete file.
+WBX2 sparse XOR patches include an alignment point for WGame.xxx.
+See tools/bde/README.md for the reproducible player folder and pinned inputs.
+
+The 7z file is 69,038,534 bytes. SHA-256
+f1f9eadbac613fbcf71993a3c112602eaec1defce01ffa3f490e0c9d7489007f.
+The game runtime source remains a1322caf28a3f3f398fd5309a0a34369a9d1beb2
+with Base 015030738fed5fefdb6e3cfd7190698b7cbe60ce.
+The production and installed Binaries/d3d9.dll both match
+88d1db4c5cd04910ba1c7c515570c33ca135604537872e8b917513f101e66953.
+A fresh MSVC compile succeeded with a different hash. The player archive
+uses the production runtime. The live installation and settings were untouched.
+
+The extracted download passed clean install, beta 2 upgrade, reinstall,
+duplicate and conflict rejection, modified code/data rejection, damaged
+backup protection and exact rollback on isolated fixtures. Uninstall.ps1
+also restored an installation made with the original 1.0 setup sources.
+Offline tests passed for resting contact, root transition, 1,024 collar
+cases, 2,000 motion states, 400 force-only states, 51 poses and settling.
+No new native run. Full visual attachment, animation, both body resources,
+LOD and campaign coverage remain unverified. Keep the previous rollback.
+Nexus moderation of 1.0 is separate from GitHub release status.
+
 ## December 17, 2026 — Big Dick Edition 1.0
 
 The player release is tagged bde-v1.0. Its manifest and setup sources are in

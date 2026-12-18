@@ -3,27 +3,17 @@ using System.IO;
 using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Reflection;
-using System.Runtime.InteropServices;
-using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Big Dick Edition | Setup")]
-[assembly: AssemblyProduct("Big Dick Edition")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyCompany("bigboys11111")]
-class Window : Form {
-#if REMOVE
-    static readonly bool Remove=true;
-#else
-    static readonly bool Remove=false;
-#endif
+public class LoganWindow : Form {
+    readonly bool Remove;
+    readonly string package,verb;
     static string docs=Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-    static string verb=Remove?"Uninstall":"Install";
     TextBox path=new TextBox(); Button browse=new Button(),run=new Button(),cancel=new Button();
     Label status;ProgressBar bar=new ProgressBar();bool busy;
-    static string Detect(){
-        string here=AppDomain.CurrentDomain.BaseDirectory;
+    string Detect(){
+        string here=package;
         string[] roots={here,Path.GetFullPath(Path.Combine(here,@"..")),@"C:\Games\X-Men Origins Wolverine",
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),@"Activision\X-Men Origins - Wolverine(TM)"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),@"Activision\X-Men Origins - Wolverine"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),@"Activision\X-Men Origins Wolverine")};
         foreach(string f in roots)if(File.Exists(Path.Combine(f,@"Binaries\Wolverine.exe")) && (!Remove || File.Exists(Path.Combine(f,Setup.Back,"active.json"))))return f;
@@ -33,15 +23,16 @@ class Window : Form {
         var l=new Label{Text=text,UseMnemonic=false,Font=new Font("Segoe UI",points,bold?FontStyle.Bold:FontStyle.Regular),ForeColor=Color.FromArgb(39,40,44)};
         l.SetBounds(x,y,w,h);Controls.Add(l);return l;
     }
-    public Window(){
-        Text=verb+" Big Dick Edition";Font=new Font("Segoe UI",10);BackColor=Color.White;
+    public LoganWindow(string root,bool remove){
+        package=root;Remove=remove;verb=Remove?"Uninstall":"Install";
+        Text=verb+" Big Dick Logan";Font=new Font("Segoe UI",10);BackColor=Color.White;
         AutoScaleDimensions=new SizeF(96,96);AutoScaleMode=AutoScaleMode.Dpi;
         ClientSize=new Size(584,374);FormBorderStyle=FormBorderStyle.FixedDialog;
         MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;ShowIcon=false;
         var band=new Panel{BackColor=Color.FromArgb(29,29,33)};band.SetBounds(0,0,584,92);Controls.Add(band);
-        var line=Line("X-MEN ORIGINS   /   WOLVERINE                                      WINDOWS     1.0",26,15,538,22,9,true);
+        var line=Line("X-MEN ORIGINS   /   WOLVERINE                                      WINDOWS     1.0.1",26,15,538,22,9,true);
         line.Parent=band;line.ForeColor=Color.FromArgb(252,189,71);
-        line=Line((Remove?"Uninstall  ":"")+"Big Dick Edition",24,37,542,49,21,true);
+        line=Line((Remove?"Uninstall  ":"")+"Big Dick Logan",24,37,542,49,21,true);
         line.Parent=band;line.ForeColor=Color.White;
         Line(Remove?"Close the game. This restores the previous files from your backup.\nSaved games and personal presets stay in place.":
             "Close the game and select the folder containing Binaries and WGame.\nSetup checks your game files and backs them up before making changes.",26,110,535,52,10);
@@ -63,9 +54,9 @@ class Window : Form {
     async void Go(object sender,EventArgs args){
         string folder=path.Text;busy=true;bar.Visible=true;browse.Enabled=path.Enabled=run.Enabled=cancel.Enabled=false;
         try {
-            var setup=new Setup(folder,docs,step=>BeginInvoke((Action)(()=>status.Text=step)));
+            var setup=new Setup(package,folder,docs,step=>BeginInvoke((Action)(()=>status.Text=step)));
             await Task.Run(()=>setup.Execute(Remove));
-            string msg=Remove?"Previous files restored. Your backups have been retained.":"Installed and verified. Launch the game normally and press F6 when Logan is visible.\n\nKeep the extracted folder for Uninstall.exe.";
+            string msg=Remove?"Previous files restored. Your backups have been retained.":"Installed and verified. Launch the game normally and press F6 when Logan is visible.\n\nKeep the extracted folder for Uninstall.ps1.";
             if(!Remove && !File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"SysWOW64","d3dx9_43.dll")))
                 msg+="\n\nMissing d3dx9_43.dll. Install Microsoft's DirectX End-User Runtimes (June 2010) before playing.";
             if(setup.notes.Count>0)msg+="\n\n"+String.Join("\n",setup.notes);
@@ -75,14 +66,12 @@ class Window : Form {
             busy=false;bar.Visible=false;browse.Enabled=path.Enabled=run.Enabled=cancel.Enabled=true;
         }
     }
-    [DllImport("user32.dll")]static extern bool SetProcessDPIAware();
-    [STAThread] static int Main(string[] args) {
-        if(args.Length>0) {
-            if((args.Length!=2 && args.Length!=4)||args[0]!="--game" || (args.Length==4&&args[2]!="--documents"))return 2;
-            try {new Setup(args[1],args.Length==4?args[3]:docs,Console.WriteLine).Execute(Remove);return 0;}
-            catch(Exception e){Console.Error.WriteLine(e.ToString());return 1;}
+    public static void Run(string root,bool remove,string game,string documents) {
+        if(!String.IsNullOrEmpty(game)){
+            new Setup(root,game,String.IsNullOrEmpty(documents)?docs:documents,Console.WriteLine).Execute(remove);
+            return;
         }
-        SetProcessDPIAware();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new Window());return 0;
+        Application.EnableVisualStyles();
+        using(var window=new LoganWindow(root,remove))window.ShowDialog();
     }
 }
